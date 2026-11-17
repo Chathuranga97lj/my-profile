@@ -2,7 +2,7 @@
 
 import { useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { ArrowUpRight } from '@/components/icons';
-import { WhatsAppLogo } from '@/components/logos';
+import { GitHubLogo, GmailLogo, LinkedInLogo, WhatsAppLogo } from '@/components/logos';
 import { extLinkStyle } from '@/components/ui';
 import { DISPLAY_FONT, INK, LINKS, MUTED, PAPER, SPOT, WHATSAPP_GREEN } from '@/lib/data';
 
@@ -189,9 +189,10 @@ export default function Contact() {
                 <a
                   href={`mailto:${LINKS.email}`}
                   className="btn"
-                  style={{ ...button, background: SPOT, color: PAPER, '--hover-shadow': `8px 8px 0 ${INK}` } as CSSProperties}
+                  style={{ ...button, gap: 10, background: SPOT, color: PAPER, '--hover-shadow': `8px 8px 0 ${INK}` } as CSSProperties}
                 >
-                  Send an email
+                  <GmailLogo size={20} />
+                  <span>Send an email</span>
                 </a>
                 <button
                   type="button"
@@ -256,11 +257,13 @@ export default function Contact() {
                 }}
               >
                 <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className="ext" style={{ ...extLinkStyle, fontSize: 17 }}>
+                  <GitHubLogo size={20} />
                   <span>GitHub</span>
                   <ArrowUpRight />
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
                 <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="ext" style={{ ...extLinkStyle, fontSize: 17 }}>
+                  <LinkedInLogo size={20} />
                   <span>LinkedIn</span>
                   <ArrowUpRight />
                   <span className="sr-only">(opens in a new tab)</span>
