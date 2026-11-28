@@ -48,7 +48,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // data-scroll-behavior: smooth scrolling for in-page jumps, but an instant
     // jump to the top when you open another page.
     <html lang="en" data-scroll-behavior="smooth" className={`${display.variable} ${body.variable}`}>
-      <body style={{ fontFamily: 'var(--font-body), system-ui, sans-serif' }}>
+      {/* Browser extensions such as Grammarly add attributes to <body> before React loads. */}
+      <body suppressHydrationWarning style={{ fontFamily: 'var(--font-body), system-ui, sans-serif' }}>
         <SiteShell>{children}</SiteShell>
       </body>
     </html>
