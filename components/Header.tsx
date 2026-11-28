@@ -1,15 +1,20 @@
 'use client';
 
+import Link from 'next/link';
 import { useState, type CSSProperties } from 'react';
 import { MenuIcon } from '@/components/icons';
 import { BODY, DISPLAY_FONT, INK, MUTED, NAV, PAPER, SPOT, SPOT_SOFT } from '@/lib/data';
 
+/** The tab for `href` is lit on that page and on any page under it. */
+const isCurrent = (pathname: string, href: string) =>
+  href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+
 /**
- * Sticky top bar. Gains a bottom rule once the page scrolls, underlines the
- * section being read, and carries a thin progress line along its bottom edge
- * (`[data-progress]`, driven by useScrollEffects).
+ * Sticky top bar with one tab per page. Gains a bottom rule once the page
+ * scrolls, underlines the page you're on, and carries a thin progress line
+ * along its bottom edge (`[data-progress]`, driven by useScrollEffects).
  */
-export default function Header({ scrolled, active }: { scrolled: boolean; active: string }) {
+export default function Header({ scrolled, pathname }: { scrolled: boolean; pathname: string }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -35,10 +40,11 @@ export default function Header({ scrolled, active }: { scrolled: boolean; active
           transition: 'padding .25s ease',
         }}
       >
-        <a
-          href="#top"
+        <Link
+          href="/"
+          onClick={() => setOpen(false)}
           className="logo"
-          aria-label="Chathuranga Jayawardhana, back to top"
+          aria-label="Chathuranga Jayawardhana, home"
           style={{ display: 'flex', alignItems: 'center', gap: 16, color: INK, textDecoration: 'none' }}
         >
           {/* The CJ monogram written as a self-closing tag, inside an inked stamp:
@@ -75,17 +81,17 @@ export default function Header({ scrolled, active }: { scrolled: boolean; active
               Software engineer
             </span>
           </span>
-        </a>
+        </Link>
 
         <ul className="nav-links" style={{ listStyle: 'none', margin: 0, padding: 0, alignItems: 'center', gap: 2 }}>
           {NAV.map((n) => {
-            const on = active === n.id;
+            const on = isCurrent(pathname, n.href);
             return (
-              <li key={n.id}>
-                <a
-                  href={`#${n.id}`}
+              <li key={n.href}>
+                <Link
+                  href={n.href}
                   className="nav-link"
-                  aria-current={on ? 'true' : undefined}
+                  aria-current={on ? 'page' : undefined}
                   style={{
                     position: 'relative',
                     display: 'block',
@@ -111,14 +117,14 @@ export default function Header({ scrolled, active }: { scrolled: boolean; active
                       transform: `scaleX(${on ? 1 : 0})`,
                     }}
                   />
-                </a>
+                </Link>
               </li>
             );
           })}
         </ul>
 
-        <a
-          href="#contact"
+        <Link
+          href="/contact"
           className="nav-cta btn"
           style={
             {
@@ -137,7 +143,7 @@ export default function Header({ scrolled, active }: { scrolled: boolean; active
           }
         >
           Get in touch
-        </a>
+        </Link>
 
         <button
           type="button"
@@ -175,11 +181,12 @@ export default function Header({ scrolled, active }: { scrolled: boolean; active
         >
           <ul style={{ listStyle: 'none', margin: '0 auto', padding: 0, maxWidth: 1240, display: 'grid', gap: 10 }}>
             {NAV.map((n) => {
-              const on = active === n.id;
+              const on = isCurrent(pathname, n.href);
               return (
-                <li key={n.id}>
-                  <a
-                    href={`#${n.id}`}
+                <li key={n.href}>
+                  <Link
+                    href={n.href}
+                    aria-current={on ? 'page' : undefined}
                     onClick={() => setOpen(false)}
                     style={{
                       display: 'block',
@@ -194,7 +201,7 @@ export default function Header({ scrolled, active }: { scrolled: boolean; active
                     }}
                   >
                     {n.label}
-                  </a>
+                  </Link>
                 </li>
               );
             })}

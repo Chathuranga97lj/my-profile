@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import { TailDown } from '@/components/ui';
 import { BODY, CJ_LETTERS, DISPLAY_FONT, FACTS, INK, MUTED, NAME_LINES, PAPER, SPOT } from '@/lib/data';
@@ -244,8 +245,8 @@ export default function Hero() {
               Flutter.
             </p>
             <div className="rise" style={{ '--d': '820ms', marginTop: 30, display: 'flex', flexWrap: 'wrap', gap: 16 } as CSSProperties}>
-              <a
-                href="#projects"
+              <Link
+                href="/work"
                 className="btn"
                 style={
                   {
@@ -264,10 +265,10 @@ export default function Hero() {
                   } as CSSProperties
                 }
               >
-                See my projects
-              </a>
-              <a
-                href="#contact"
+                See my work
+              </Link>
+              <Link
+                href="/contact"
                 className="btn"
                 style={
                   {
@@ -287,7 +288,7 @@ export default function Hero() {
                 }
               >
                 Get in touch
-              </a>
+              </Link>
             </div>
           </div>
 

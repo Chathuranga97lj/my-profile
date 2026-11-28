@@ -1,10 +1,11 @@
 'use client';
 
+import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { ArrowUp } from '@/components/icons';
 import { WhatsAppLogo } from '@/components/logos';
 import { scrollToTop } from '@/components/ui';
-import { INK, LINKS, PAPER, SPOT, WHATSAPP_GREEN } from '@/lib/data';
+import { INK, LINKS, NAV, PAPER, SPOT, WHATSAPP_GREEN } from '@/lib/data';
 
 export default function Footer() {
   return (
@@ -22,6 +23,17 @@ export default function Footer() {
         }}
       >
         <span>© 2026 Chathuranga L Jayawardhana, Colombo, Sri Lanka</span>
+        <nav aria-label="Footer">
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: '6px 20px' }}>
+            {NAV.map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className="footer-link" style={{ color: '#D4D4D4', fontWeight: 700, textDecoration: 'none' }}>
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <button
           type="button"
           className="footer-top"

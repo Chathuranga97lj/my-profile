@@ -1,10 +1,11 @@
 'use client';
 
+import Link from 'next/link';
 import { useState, type CSSProperties } from 'react';
-import { ArrowDown } from '@/components/icons';
+import { ArrowDown, ArrowUpRight } from '@/components/icons';
 import { LOGO_COLORS, ToolLogo } from '@/components/logos';
 import { SectionHeading, TailLeft, sectionStyle } from '@/components/ui';
-import { BODY, DISPLAY_FONT, INK, MUTED, PAPER, PROJECTS, SKILL_GROUPS, SPOT, TEXT, TOOL_INFO, YELLOW } from '@/lib/data';
+import { BLUE, BODY, DISPLAY_FONT, FREE_TOOLS, INK, MUTED, PAPER, PROJECTS, SKILL_GROUPS, SPOT, TEXT, TOOL_INFO, YELLOW } from '@/lib/data';
 
 /**
  * Tool chips grouped by how often they're used. Hovering, focusing or tapping
@@ -147,6 +148,8 @@ export default function Skills({ onJump }: { onJump: (projectId: string) => void
  */
 function ToolDetail({ tool, onJump, compact = false }: { tool: string; onJump: (projectId: string) => void; compact?: boolean }) {
   const usedIn = PROJECTS.filter((p) => p.tech.includes(tool));
+  // Free tools live on their own page, so they link there instead of scrolling.
+  const toolsUsing = FREE_TOOLS.filter((t) => t.tech.includes(tool));
   const Heading = compact ? 'h4' : 'h3';
 
   return (
@@ -169,7 +172,7 @@ function ToolDetail({ tool, onJump, compact = false }: { tool: string; onJump: (
       </Heading>
       <p style={{ marginTop: compact ? 10 : 12, color: TEXT, fontSize: compact ? 17 : 18, lineHeight: 1.55 }}>{TOOL_INFO[tool]}</p>
       <p style={{ marginTop: compact ? 18 : 22, color: MUTED, fontSize: 14, fontWeight: 700 }}>Used in</p>
-      {usedIn.length > 0 ? (
+      {usedIn.length + toolsUsing.length > 0 ? (
         <ul style={{ listStyle: 'none', margin: '10px 0 0', padding: 0, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
           {usedIn.map((p) => (
             <li key={p.id}>
@@ -198,6 +201,35 @@ function ToolDetail({ tool, onJump, compact = false }: { tool: string; onJump: (
                 <span>{p.name}</span>
                 <ArrowDown />
               </button>
+            </li>
+          ))}
+          {toolsUsing.map((t) => (
+            <li key={t.id}>
+              <Link
+                href={`/free-tools#tool-${t.id}`}
+                className="btn ext"
+                style={
+                  {
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 8,
+                    padding: '9px 14px',
+                    background: BLUE,
+                    color: INK,
+                    border: `3px solid ${INK}`,
+                    boxShadow: `3px 3px 0 ${INK}`,
+                    '--hover-shadow': `5px 5px 0 ${INK}`,
+                    fontWeight: 900,
+                    fontSize: 15,
+                    lineHeight: 1.2,
+                    textDecoration: 'none',
+                  } as CSSProperties
+                }
+              >
+                <span>{t.name}</span>
+                <span style={{ fontSize: 12.5, fontWeight: 700 }}>(free tool)</span>
+                <ArrowUpRight />
+              </Link>
             </li>
           ))}
         </ul>

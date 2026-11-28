@@ -37,7 +37,8 @@ function copyWithSelection(text: string) {
 
 const SPEED_LINES = 'radial-gradient(circle, transparent 22%, #000000 34%, #000000 52%, transparent 70%)';
 
-export default function Contact() {
+/** `heading` is h1 on the Contact page, where this section is the whole page. */
+export default function Contact({ heading: Heading = 'h2' }: { heading?: 'h1' | 'h2' }) {
   const [copied, setCopied] = useState<'' | 'ok' | 'fail'>('');
   const resetTimer = useRef<number | undefined>(undefined);
   const minute = useSyncExternalStore(subscribeToClock, currentMinute, serverMinute);
@@ -113,7 +114,7 @@ export default function Contact() {
           }}
         >
           <div>
-            <h2
+            <Heading
               id="contact-title"
               className="reveal"
               style={{
@@ -126,12 +127,12 @@ export default function Contact() {
               }}
             >
               Let’s build something together
-            </h2>
+            </Heading>
             <p
               className="reveal"
               style={{ '--d': '100ms', marginTop: 20, maxWidth: '30em', color: '#D4D4D4', fontSize: 19, lineHeight: 1.6 } as CSSProperties}
             >
-              I’m open to new projects and collaborations. Email or WhatsApp me, whichever is easier for you.
+              I’m open to new projects and collaborations. If your charity or community group needs a free tool, tell me about that too. Email or WhatsApp me, whichever is easier for you.
             </p>
             {time && (
               <p

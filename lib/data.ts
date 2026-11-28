@@ -32,23 +32,14 @@ export const LINKS = {
   whatsappLink: 'https://wa.me/94768711780',
 };
 
+/** The site's pages, in tab order. `match` also lights the tab on deeper paths. */
 export const NAV = [
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'certificates', label: 'Certificates' },
-  { id: 'contact', label: 'Contact' },
-];
-
-/** Page section id → nav link it lights up. "How I work" has no link of its own. */
-export const SECTION_SPY: ReadonlyArray<readonly [string, string]> = [
-  ['skills', 'skills'],
-  ['projects', 'projects'],
-  ['experience', 'experience'],
-  ['certificates', 'certificates'],
-  ['approach', ''],
-  ['contact', 'contact'],
-];
+  { href: '/', label: 'Home' },
+  { href: '/work', label: 'Work' },
+  { href: '/free-tools', label: 'Free tools' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+] as const;
 
 /** Each line opens on a monogram letter. */
 export const NAME_LINES = ['Chathuranga', 'Jayawardhana'];
@@ -84,6 +75,7 @@ export const TOOL_INFO: Record<string, string> = {
   PostgreSQL: 'A powerful database that can enforce its own rules, so records stay correct.',
   Supabase: 'A ready-made back end: sign-in, a database and file storage in one place.',
   Docker: 'Packs an app with everything it needs, so it runs the same on any server.',
+  'Tailwind CSS': 'A quick way to style web pages with small, ready-made classes.',
 };
 
 export type SkillGroup = { title: string; note: string; tools: string[] };
@@ -119,7 +111,7 @@ export type Project = {
   years: string;
   desc: string;
   tech: string[];
-  /** Empty when there is no public link; the card then points to the contact section. */
+  /** Empty when there is no public link; the card then points to the contact page. */
   link: string;
   domain: string;
   /** Link text; defaults to "Visit <domain>". */
@@ -143,21 +135,6 @@ export const PROJECTS: Project[] = [
     domain: 'mindada.lk',
     coverBg: SPOT,
     tone: TONE_DOTS,
-  },
-  {
-    id: 'pothgula',
-    name: 'Pothgula',
-    kind: 'web',
-    type: 'Web app',
-    years: '2026 – now',
-    badge: 'Open source',
-    desc: 'A free, open-source library system for community and temple libraries with several branches. It handles lending, memberships, books moving between branches and reports, in English and Sinhala.',
-    tech: ['React', 'NestJS', 'Node.js', 'TypeScript', 'PostgreSQL', 'Docker'],
-    link: 'https://github.com/Chathuranga97lj/pothgula',
-    domain: 'github.com',
-    linkLabel: 'See the code on GitHub',
-    coverBg: BLUE,
-    tone: TONE_GRID,
   },
   {
     id: 'top-tutors',
@@ -293,6 +270,75 @@ export const CERTS: Cert[] = [
   { id: 'cybersecurity', name: 'Introduction to Cybersecurity', issuer: 'Cisco', date: 'Mar 2021', topic: 'net', url: 'https://www.credly.com/badges/45951e2e-70a9-4f5b-8d76-bdf2069225fe' },
   { id: 'cyberhat', name: 'CYBERHAT 1.0', issuer: 'IEEE Computer Society of SLTC', date: 'Jan 2021', topic: 'net', url: 'https://drive.google.com/file/d/1WvJpvJVIKWdawYRlQZuSpLHmWWvb2NfD/view?usp=drivesdk' },
   { id: 'py4e', name: 'Programming for Everybody (Getting Started with Python)', issuer: 'Coursera', date: 'Aug 2020', topic: 'code', url: 'https://www.coursera.org/account/accomplishments/certificate/BXDC3DQHFLH7' },
+];
+
+/** A free tool's state, shown as a pill on its card. */
+export type ToolStatus = 'Live demo' | 'Being built';
+
+export type FreeTool = {
+  id: string;
+  name: string;
+  status: ToolStatus;
+  /** Who it's made for, in a few words. */
+  madeFor: string;
+  years: string;
+  desc: string;
+  /** What it does, one short line each. */
+  features: string[];
+  tech: string[];
+  /** Public demo; empty while there isn't one. */
+  demo: string;
+  code: string;
+  /** Screenshot under public/; without one the card shows a screentone cover. */
+  image?: string;
+  coverBg: string;
+  tone: string;
+};
+
+/**
+ * Websites and apps given away for free to charities and community groups.
+ * Newest or most finished first. Each one gets its own card on /free-tools.
+ */
+export const FREE_TOOLS: FreeTool[] = [
+  {
+    id: 'paws-of-lanka',
+    name: 'Paws of Lanka',
+    status: 'Live demo',
+    madeFor: 'Animal rescue groups',
+    years: '2026',
+    desc: 'A ready-made adoption website for a Sri Lankan animal rescue. Families can browse puppies and kittens waiting for a home and see how to adopt, foster, donate or report an animal on the street. The demo uses sample pets.',
+    features: [
+      'A gallery of pets, filtered by puppies or kittens',
+      'A page for each pet, with a way to ask to adopt',
+      'A simple three-step guide to adopting',
+      'Ways to help: foster, donate or report a street animal',
+    ],
+    tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    demo: 'https://paws-of-lanka.vercel.app/',
+    code: 'https://github.com/Chathuranga97lj/paws-of-lanka',
+    image: '/free-tools/paws-of-lanka.jpg',
+    coverBg: YELLOW,
+    tone: TONE_DOTS,
+  },
+  {
+    id: 'pothgula',
+    name: 'Pothgula',
+    status: 'Being built',
+    madeFor: 'Community and temple libraries',
+    years: '2026 – now',
+    desc: 'A free, open-source library system for community and temple libraries with several branches. It works in English and Sinhala.',
+    features: [
+      'Lending and returns',
+      'Library memberships',
+      'Books moving between branches',
+      'Reports for the people who run the library',
+    ],
+    tech: ['React', 'NestJS', 'Node.js', 'TypeScript', 'PostgreSQL', 'Docker'],
+    demo: '',
+    code: 'https://github.com/Chathuranga97lj/pothgula',
+    coverBg: BLUE,
+    tone: TONE_GRID,
+  },
 ];
 
 /** "How I work". `tilt` gives each panel a slight hand-pinned angle. */

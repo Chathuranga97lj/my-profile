@@ -1,13 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { SECTION_SPY } from '@/lib/data';
 
 export type ScrollState = {
   /** Page has moved off the very top: the header gets its bottom rule. */
   scrolled: boolean;
-  /** Nav link id for the section being read, or '' for none. */
-  active: string;
   /** Far enough down to offer the floating back-to-top button. */
   showTop: boolean;
 };
@@ -21,14 +18,14 @@ const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v
  * - the progress line under the header (`[data-progress]`)
  * - the hero's speed-line burst rotating and the portrait drifting (`[data-burst]`, `[data-float]`)
  * - the experience timeline inking itself in and lighting each dot (`[data-timeline]`)
- * - which nav link is active, and whether to show the back-to-top button
+ * - whether to show the back-to-top button
  *
  * The visual pieces are written straight to the DOM so scrolling never
- * re-renders React; only the three flags above go through state, and only
+ * re-renders React; only the two flags above go through state, and only
  * when they change.
  */
 export function useScrollEffects(): ScrollState {
-  const [state, setState] = useState<ScrollState>({ scrolled: false, active: '', showTop: false });
+  const [state, setState] = useState<ScrollState>({ scrolled: false, showTop: false });
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -65,19 +62,10 @@ export function useScrollEffects(): ScrollState {
         });
       }
 
-      let active = '';
-      for (const [sectionId, navId] of SECTION_SPY) {
-        const el = document.getElementById(sectionId);
-        if (el && el.getBoundingClientRect().top <= 140) active = navId;
-      }
-      if (y > 40 && y >= max - 4) active = 'contact';
-
       const scrolled = y > 12;
       const showTop = y > vh * 1.1;
       setState((prev) =>
-        prev.scrolled === scrolled && prev.active === active && prev.showTop === showTop
-          ? prev
-          : { scrolled, active, showTop }
+        prev.scrolled === scrolled && prev.showTop === showTop ? prev : { scrolled, showTop }
       );
     };
 

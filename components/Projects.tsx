@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { ArrowUpRight } from '@/components/icons';
 import { ToolLogo } from '@/components/logos';
@@ -24,7 +25,9 @@ export default function Projects({
 }) {
   const count = (key: ProjectFilter) => (key === 'all' ? PROJECTS.length : PROJECTS.filter((p) => p.kind === key).length);
   const matching = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.kind === filter);
-  const visible = open ? matching : matching.slice(0, PROJECTS_SHOWN);
+  // Hiding a single card behind "See 1 more" isn't worth the click: show it.
+  const collapsible = matching.length > PROJECTS_SHOWN + 1;
+  const visible = open || !collapsible ? matching : matching.slice(0, PROJECTS_SHOWN);
 
   return (
     <section id="projects" aria-labelledby="projects-title" style={sectionStyle(PAPER)}>
@@ -155,10 +158,10 @@ export default function Projects({
                           <span className="sr-only">(opens in a new tab)</span>
                         </a>
                       ) : (
-                        <a href="#contact" className="ext" style={extLinkStyle}>
+                        <Link href="/contact" className="ext" style={extLinkStyle}>
                           <span>Ask me about this app</span>
                           <ArrowUpRight />
-                        </a>
+                        </Link>
                       )}
                     </div>
                   </div>
@@ -168,7 +171,7 @@ export default function Projects({
           ))}
         </div>
 
-        {matching.length > PROJECTS_SHOWN && (
+        {collapsible && (
           <SeeMoreButton
             open={open}
             hidden={matching.length - PROJECTS_SHOWN}

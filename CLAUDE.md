@@ -1,8 +1,31 @@
 @AGENTS.md
 
-# Personal portfolio — manga-magazine styled single page, plain-English copy
+# Personal portfolio — manga-magazine styled, five pages, plain-English copy
 
-Next.js 16 (App Router, Turbopack) + React 19. One route: `app/page.tsx`.
+Next.js 16 (App Router, Turbopack) + React 19. Five pages, one tab each in
+the header (`NAV` in `lib/data.ts`):
+
+| Route | File | Sections |
+| --- | --- | --- |
+| `/` | `app/page.tsx` | `Hero`, `HomeGuide` (a card per page), `ToolSpotlight` (newest free tool) |
+| `/work` | `app/work/page.tsx` | `PageHeader`, then `WorkView` = `Projects` + `Skills` |
+| `/free-tools` | `app/free-tools/page.tsx` | `PageHeader`, then `FreeTools` |
+| `/about` | `app/about/page.tsx` | `PageHeader`, `Experience`, `Certificates`, `HowIWork` |
+| `/contact` | `app/contact/page.tsx` | `Contact` with `heading="h1"` |
+
+The header, footer, floating buttons and the scroll/reveal hooks live in
+`components/SiteShell.tsx`, mounted once by `app/layout.tsx`, so they persist
+between pages. Pages are server components with their own `metadata` title
+(the layout's template adds the name). Cross-page links use `next/link`;
+`<html data-scroll-behavior="smooth">` keeps in-page jumps smooth but makes a
+new page open at the top instantly.
+
+**Free tools** (`FREE_TOOLS` in `lib/data.ts`) are websites and apps given away
+to charities and community groups. The first entry is also the Home spotlight.
+A screenshot goes in `public/free-tools/` (1920×1200, 16:10); without one the
+card shows a screentone cover. The Skills "Used in" list links to free tools
+on their own page.
+
 pnpm is the package manager (`pnpm-lock.yaml`).
 
 ## Content lives in `lib/data.ts`
@@ -75,7 +98,7 @@ the track from overflowing viewports narrower than the floor.
   the panel stays hidden forever. Stagger siblings with `--d`.
 - **Scroll-linked:** `useScrollEffects` writes the header progress line, hero
   parallax and timeline fill straight to the DOM in one rAF per frame; only
-  `scrolled` / `active` / `showTop` go through React state.
+  `scrolled` / `showTop` go through React state.
 - **Portrait lens:** `--lens-x` / `--lens-y` follow the cursor instantly while
   `--lens-r` animates — it is registered with `@property` at the top of
   `globals.css` so the radius can transition on its own. Touch has no hover and

@@ -23,6 +23,83 @@ export const extLinkStyle: CSSProperties = {
   textUnderlineOffset: 5,
 };
 
+/**
+ * The title band at the top of every page except Home: a black "chapter
+ * title" page with the name in big white type and an offset blue shadow.
+ * `sections` adds jump links to the sections further down the page.
+ */
+export function PageHeader({
+  title,
+  lead,
+  sections = [],
+}: {
+  title: string;
+  lead: string;
+  sections?: { id: string; label: string }[];
+}) {
+  return (
+    <header className="page-header" style={{ position: 'relative', overflow: 'hidden', background: INK, color: PAPER }}>
+      <div className="wrap" style={{ position: 'relative', paddingBlock: 'clamp(48px, 7vw, 92px) clamp(40px, 6vw, 72px)' }}>
+        <h1
+          className="rise"
+          style={{
+            maxWidth: '14em',
+            color: PAPER,
+            fontFamily: DISPLAY_FONT,
+            fontWeight: 400,
+            fontSize: 'clamp(44px, 8vw, 104px)',
+            lineHeight: 0.98,
+            letterSpacing: '-0.015em',
+            textShadow: `0.06em 0.06em 0 ${SPOT}`,
+          }}
+        >
+          {title}
+        </h1>
+        <p
+          className="rise"
+          style={{ '--d': '120ms', marginTop: 22, maxWidth: '36em', color: '#D4D4D4', fontSize: 'clamp(17px, 1.6vw, 20px)', lineHeight: 1.6 } as CSSProperties}
+        >
+          {lead}
+        </p>
+        {sections.length > 0 && (
+          <nav aria-label="On this page" className="rise" style={{ '--d': '220ms', marginTop: 30 } as CSSProperties}>
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+              {sections.map((s) => (
+                <li key={s.id}>
+                  <a
+                    href={`#${s.id}`}
+                    className="btn jump"
+                    style={
+                      {
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 8,
+                        padding: '10px 16px',
+                        background: INK,
+                        color: PAPER,
+                        border: `3px solid ${PAPER}`,
+                        boxShadow: `3px 3px 0 ${SPOT}`,
+                        '--hover-shadow': `6px 6px 0 ${SPOT}`,
+                        fontWeight: 900,
+                        fontSize: 15.5,
+                        lineHeight: 1.2,
+                        textDecoration: 'none',
+                      } as CSSProperties
+                    }
+                  >
+                    <span>{s.label}</span>
+                    <ArrowDown />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </div>
+    </header>
+  );
+}
+
 export function SectionHeading({
   id,
   title,
