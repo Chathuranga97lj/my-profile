@@ -2,12 +2,13 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { ArrowUpRight } from '@/components/icons';
 import { ToolLogo } from '@/components/logos';
-import ToolPreview from '@/components/ToolPreview';
+import ToolPreview, { toolAction } from '@/components/ToolPreview';
 import { SectionHeading, sectionStyle } from '@/components/ui';
 import { BODY, DISPLAY_FONT, FREE_TOOLS, INK, MUTED, PAPER, PINK, SPOT, YELLOW, type ToolStatus } from '@/lib/data';
 
 const STATUS_STYLE: Record<ToolStatus, { bg: string; fg: string }> = {
   'Live demo': { bg: SPOT, fg: PAPER },
+  'Ready to download': { bg: SPOT, fg: PAPER },
   'Being built': { bg: YELLOW, fg: INK },
 };
 
@@ -45,6 +46,7 @@ export default function FreeTools() {
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 'clamp(56px, 8vw, 96px)' }}>
             {FREE_TOOLS.map((t, i) => {
               const status = STATUS_STYLE[t.status];
+              const action = toolAction(t);
               return (
                 <li key={t.id} id={`tool-${t.id}`}>
                   <article className={i % 2 ? 'tool-card is-flipped' : 'tool-card'}>
@@ -118,9 +120,9 @@ export default function FreeTools() {
                       </ul>
 
                       <div style={{ marginTop: 28, display: 'flex', flexWrap: 'wrap', gap: 14 }}>
-                        {t.demo && (
+                        {action && (
                           <a
-                            href={t.demo}
+                            href={action.href}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn ext"
@@ -134,7 +136,7 @@ export default function FreeTools() {
                               } as CSSProperties
                             }
                           >
-                            <span>Open the demo</span>
+                            <span>{action.label}</span>
                             <ArrowUpRight />
                             <span className="sr-only">(opens in a new tab)</span>
                           </a>

@@ -76,6 +76,9 @@ export const TOOL_INFO: Record<string, string> = {
   Supabase: 'A ready-made back end: sign-in, a database and file storage in one place.',
   Docker: 'Packs an app with everything it needs, so it runs the same on any server.',
   'Tailwind CSS': 'A quick way to style web pages with small, ready-made classes.',
+  'C#': 'Microsoft’s programming language for Windows apps, games and servers.',
+  '.NET': 'Microsoft’s toolkit that C# apps run on. It comes built into Windows.',
+  'Windows Forms': 'A simple way to build windows, buttons and menus for Windows desktop apps.',
 };
 
 export type SkillGroup = { title: string; note: string; tools: string[] };
@@ -273,7 +276,7 @@ export const CERTS: Cert[] = [
 ];
 
 /** A free tool's state, shown as a pill on its card. */
-export type ToolStatus = 'Live demo' | 'Being built';
+export type ToolStatus = 'Live demo' | 'Ready to download' | 'Being built';
 
 export type FreeTool = {
   id: string;
@@ -286,20 +289,49 @@ export type FreeTool = {
   /** What it does, one short line each. */
   features: string[];
   tech: string[];
+  /** A website (shown in a browser frame) or a Windows app (shown in a window frame). */
+  platform: 'web' | 'windows';
   /** Public demo; empty while there isn't one. */
   demo: string;
+  /** Where to download an app; leave out for websites. */
+  download?: string;
   code: string;
   /** Screenshot under public/; without one the card shows a screentone cover. */
   image?: string;
+  /** The screenshot's width / height, e.g. '1 / 1'. Defaults to '16 / 10'. */
+  imageRatio?: string;
   coverBg: string;
   tone: string;
 };
 
 /**
- * Websites and apps given away for free to charities and community groups.
+ * Websites and apps given away for free, to community groups and anyone who needs them.
  * Newest or most finished first. Each one gets its own card on /free-tools.
  */
 export const FREE_TOOLS: FreeTool[] = [
+  {
+    id: 'pulseping',
+    name: 'PulsePing',
+    status: 'Ready to download',
+    madeFor: 'Anyone with a shaky internet connection',
+    years: '2026',
+    desc: 'A small Windows app that keeps your internet connection awake and shows how healthy it is. It sends a tiny request every few seconds, so Wi-Fi, 4G/5G dongles and phone hotspots don’t doze off, and it draws your connection speed as a live graph.',
+    features: [
+      'A live graph of your connection, with drop-outs marked in red',
+      'One-click targets, including Hutch, Dialog, SLT-Mobitel and Airtel',
+      'Sits in the system tray and warns you when the connection drops',
+      'One small file under 100 KB: no installer and no tracking',
+    ],
+    tech: ['C#', '.NET', 'Windows Forms'],
+    platform: 'windows',
+    demo: '',
+    download: 'https://github.com/Chathuranga97lj/pulseping/releases/latest',
+    code: 'https://github.com/Chathuranga97lj/pulseping',
+    image: '/free-tools/pulseping-running.png',
+    imageRatio: '1 / 1',
+    coverBg: BLUE,
+    tone: TONE_DOTS,
+  },
   {
     id: 'paws-of-lanka',
     name: 'Paws of Lanka',
@@ -314,6 +346,7 @@ export const FREE_TOOLS: FreeTool[] = [
       'Ways to help: foster, donate or report a street animal',
     ],
     tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    platform: 'web',
     demo: 'https://paws-of-lanka.vercel.app/',
     code: 'https://github.com/Chathuranga97lj/paws-of-lanka',
     image: '/free-tools/paws-of-lanka.jpg',
@@ -334,6 +367,7 @@ export const FREE_TOOLS: FreeTool[] = [
       'Reports for the people who run the library',
     ],
     tech: ['React', 'NestJS', 'Node.js', 'TypeScript', 'PostgreSQL', 'Docker'],
+    platform: 'web',
     demo: '',
     code: 'https://github.com/Chathuranga97lj/pothgula',
     coverBg: BLUE,

@@ -16,7 +16,7 @@ const PAGES = [
   {
     href: '/free-tools',
     title: 'Free tools',
-    body: 'Free websites and apps for charities and community groups.',
+    body: 'Free websites and apps for community groups and everyday use.',
     fact: `${FREE_TOOLS.length} free tools`,
     tint: BLUE,
     note: `New: ${FREE_TOOLS[0].name}`,

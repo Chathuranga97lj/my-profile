@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { ArrowUpRight } from '@/components/icons';
-import ToolPreview from '@/components/ToolPreview';
+import ToolPreview, { toolAction } from '@/components/ToolPreview';
 import { sectionStyle } from '@/components/ui';
 import { BLUE, BODY, DISPLAY_FONT, FREE_TOOLS, INK, PAPER, SPOT } from '@/lib/data';
 
@@ -20,6 +20,7 @@ const btn: CSSProperties = {
 /** Home page: the newest free tool (the first in FREE_TOOLS), tilted like a pinned print. */
 export default function ToolSpotlight() {
   const tool = FREE_TOOLS[0];
+  const action = toolAction(tool);
 
   return (
     <section id="spotlight" aria-labelledby="spotlight-title" className="halftone" style={sectionStyle(BLUE)}>
@@ -41,9 +42,9 @@ export default function ToolSpotlight() {
           </h2>
           <p style={{ marginTop: 16, maxWidth: '32em', color: BODY, fontSize: 18, lineHeight: 1.65 }}>{tool.desc}</p>
           <div style={{ marginTop: 28, display: 'flex', flexWrap: 'wrap', gap: 14 }}>
-            {tool.demo && (
+            {action && (
               <a
-                href={tool.demo}
+                href={action.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn ext"
@@ -57,7 +58,7 @@ export default function ToolSpotlight() {
                   } as CSSProperties
                 }
               >
-                <span>Open the demo</span>
+                <span>{action.label}</span>
                 <ArrowUpRight />
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
