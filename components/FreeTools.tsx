@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { ArrowUpRight } from '@/components/icons';
 import { ToolLogo } from '@/components/logos';
-import ToolPreview, { toolAction } from '@/components/ToolPreview';
+import ToolPreview, { toolLinks } from '@/components/ToolPreview';
 import { SectionHeading, sectionStyle } from '@/components/ui';
 import { BODY, DISPLAY_FONT, FREE_TOOLS, INK, MUTED, PAPER, PINK, SPOT, YELLOW, type ToolStatus } from '@/lib/data';
 
@@ -11,6 +11,10 @@ const STATUS_STYLE: Record<ToolStatus, { bg: string; fg: string }> = {
   'Ready to download': { bg: SPOT, fg: PAPER },
   'Being built': { bg: YELLOW, fg: INK },
 };
+
+/** "A", "A and B", "A, B and C". */
+const listNames = (names: string[]) =>
+  names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 
 /** The three promises every free tool keeps. Not a sequence, so no numbers. */
 const PROMISES = [
@@ -46,7 +50,6 @@ export default function FreeTools() {
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 'clamp(56px, 8vw, 96px)' }}>
             {FREE_TOOLS.map((t, i) => {
               const status = STATUS_STYLE[t.status];
-              const action = toolAction(t);
               return (
                 <li key={t.id} id={`tool-${t.id}`}>
                   <article className={i % 2 ? 'tool-card is-flipped' : 'tool-card'}>
@@ -69,7 +72,11 @@ export default function FreeTools() {
                         >
                           {t.status}
                         </span>
+                        {t.version && <span style={{ color: INK, fontSize: 14, fontWeight: 900 }}>{t.version}</span>}
                         <span style={{ color: MUTED, fontSize: 14, fontWeight: 700 }}>{t.years}</span>
+                        {t.runsOn && (
+                          <span style={{ color: MUTED, fontSize: 14, fontWeight: 700 }}>For {listNames(t.runsOn)}</span>
+                        )}
                       </div>
                       <h3
                         style={{
@@ -119,47 +126,34 @@ export default function FreeTools() {
                         ))}
                       </ul>
 
+                      {t.helpers && t.helpers.length > 0 && (
+                        <p style={{ marginTop: 18, color: BODY, fontSize: 15, lineHeight: 1.55 }}>
+                          Built with help from {listNames(t.helpers)}.
+                        </p>
+                      )}
+
                       <div style={{ marginTop: 28, display: 'flex', flexWrap: 'wrap', gap: 14 }}>
-                        {action && (
+                        {toolLinks(t).map((link, li) => (
                           <a
-                            href={action.href}
+                            key={link.href}
+                            href={link.href}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn ext"
                             style={
                               {
                                 ...primaryBtn,
-                                background: SPOT,
-                                color: PAPER,
-                                boxShadow: `5px 5px 0 ${INK}`,
-                                '--hover-shadow': `8px 8px 0 ${INK}`,
+                                ...(li === 0
+                                  ? { background: SPOT, color: PAPER, boxShadow: `5px 5px 0 ${INK}`, '--hover-shadow': `8px 8px 0 ${INK}` }
+                                  : { background: PAPER, color: INK, boxShadow: `5px 5px 0 ${SPOT}`, '--hover-shadow': `8px 8px 0 ${SPOT}` }),
                               } as CSSProperties
                             }
                           >
-                            <span>{action.label}</span>
+                            <span>{link.label}</span>
                             <ArrowUpRight />
                             <span className="sr-only">(opens in a new tab)</span>
                           </a>
-                        )}
-                        <a
-                          href={t.code}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn ext"
-                          style={
-                            {
-                              ...primaryBtn,
-                              background: PAPER,
-                              color: INK,
-                              boxShadow: `5px 5px 0 ${SPOT}`,
-                              '--hover-shadow': `8px 8px 0 ${SPOT}`,
-                            } as CSSProperties
-                          }
-                        >
-                          <span>See the code</span>
-                          <ArrowUpRight />
-                          <span className="sr-only">(opens in a new tab)</span>
-                        </a>
+                        ))}
                       </div>
                     </div>
                   </article>

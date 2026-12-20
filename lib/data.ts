@@ -295,6 +295,14 @@ export type FreeTool = {
   demo: string;
   /** Where to download an app; leave out for websites. */
   download?: string;
+  /** The tool's own website, if it has one. Becomes the card's main button. */
+  site?: string;
+  /** Latest release, e.g. 'v1.4.0'. */
+  version?: string;
+  /** Systems it runs on, e.g. ['Windows', 'Linux']. Leave out for websites. */
+  runsOn?: string[];
+  /** People who helped build it, credited on the card. */
+  helpers?: string[];
   code: string;
   /** Screenshot under public/; without one the card shows a screentone cover. */
   image?: string;
@@ -313,22 +321,28 @@ export const FREE_TOOLS: FreeTool[] = [
     id: 'pulseping',
     name: 'PulsePing',
     status: 'Ready to download',
-    madeFor: 'Anyone with a shaky internet connection',
+    madeFor: 'Gamers, home workers and anyone with a shaky connection',
     years: '2026',
-    desc: 'A small Windows app that keeps your internet connection awake and shows how healthy it is. It sends a tiny request every few seconds, so Wi-Fi, 4G/5G dongles and phone hotspots don’t doze off, and it draws your connection speed as a live graph.',
+    desc: 'Keeps your internet connection awake and shows how healthy it is. It sends a tiny request every few seconds, so Wi-Fi, 4G/5G dongles and phone hotspots don’t doze off, and tells you whether lag is coming from your router or your internet provider. A Windows app, with a terminal command for Linux.',
     features: [
-      'A live graph of your connection, with drop-outs marked in red',
-      'One-click targets, including Hutch, Dialog, SLT-Mobitel and Airtel',
-      'Sits in the system tray and warns you when the connection drops',
-      'One small file under 100 KB: no installer and no tracking',
+      'Live ping, jitter, spikes and loss, with a Stable, Spiky or Unstable verdict before you play',
+      'Checks your router at the same time, so you know whether to blame your Wi-Fi or your provider',
+      'Presets for Hutch, Dialog, SLT-Mobitel and Airtel, and for Valorant regions',
+      'Turns off Wi-Fi power saving in one click, a common cause of lag spikes',
+      'A small always-on-top ping window, light and dark themes, and English, Sinhala or Tamil',
+      'One small file under 200 KB: no installer and no tracking',
     ],
     tech: ['C#', '.NET', 'Windows Forms'],
     platform: 'windows',
     demo: '',
+    site: 'https://chathuranga97lj.github.io/pulseping/',
     download: 'https://github.com/Chathuranga97lj/pulseping/releases/latest',
     code: 'https://github.com/Chathuranga97lj/pulseping',
-    image: '/free-tools/pulseping-running.png',
-    imageRatio: '1 / 1',
+    version: 'v1.4.0',
+    runsOn: ['Windows', 'Linux'],
+    helpers: ['Pulitha Mohotti', 'Kaveesha Nirooshan', 'Umesh Tharuka'],
+    image: '/free-tools/pulseping-v1-4.png',
+    imageRatio: '89 / 85',
     coverBg: BLUE,
     tone: TONE_DOTS,
   },

@@ -1,12 +1,33 @@
 import Image from 'next/image';
 import { DISPLAY_FONT, INK, PAPER, SPOT, type FreeTool } from '@/lib/data';
 
-/** The main button for a tool: try the demo, or download the app. */
-export function toolAction(tool: FreeTool): { label: string; href: string } | null {
-  if (tool.demo) return { label: 'Open the demo', href: tool.demo };
-  if (tool.download) return { label: tool.platform === 'windows' ? 'Download for Windows' : 'Download', href: tool.download };
-  return null;
+type ToolLink = { label: string; href: string };
+
+/**
+ * A tool's outside links, most useful first: its own website, a demo, a
+ * download, then the code. The first one is the card's main button.
+ */
+export function toolLinks(tool: FreeTool): ToolLink[] {
+  const links: ToolLink[] = [];
+  if (tool.site) links.push({ label: 'Visit the website', href: tool.site });
+  if (tool.demo) links.push({ label: 'Open the demo', href: tool.demo });
+  if (tool.download) links.push({ label: 'Download', href: tool.download });
+  links.push({ label: 'See the code', href: tool.code });
+  return links;
 }
+
+/** The first link, for places with room for one button (the Home spotlight). */
+export function toolAction(tool: FreeTool): ToolLink | null {
+  const [first] = toolLinks(tool);
+  return first.href === tool.code ? null : first;
+}
+
+/** True when the screenshot is roughly square or taller, so it needs a narrower frame. */
+const isTallish = (ratio?: string) => {
+  if (!ratio) return false;
+  const [w, h] = ratio.split('/').map(Number);
+  return w / h < 1.3;
+};
 
 /**
  * A free tool's picture: its screenshot inside an inked browser window (for
@@ -25,7 +46,7 @@ export default function ToolPreview({ tool, priority = false }: { tool: FreeTool
       style={{
         background: PAPER,
         border: `4px solid ${INK}`,
-        maxWidth: tool.imageRatio === '1 / 1' ? 520 : undefined,
+        maxWidth: isTallish(tool.imageRatio) ? 520 : undefined,
         marginInline: 'auto',
       }}
     >
