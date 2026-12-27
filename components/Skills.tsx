@@ -5,7 +5,7 @@ import { useState, type CSSProperties } from 'react';
 import { ArrowDown, ArrowUpRight } from '@/components/icons';
 import { LOGO_COLORS, ToolLogo } from '@/components/logos';
 import { SectionHeading, TailLeft, sectionStyle } from '@/components/ui';
-import { BLUE, BODY, DISPLAY_FONT, FREE_TOOLS, INK, MUTED, PAPER, PROJECTS, SKILL_GROUPS, SPOT, TEXT, TOOL_INFO, YELLOW } from '@/lib/data';
+import { BLUE, BODY, DISPLAY_FONT, FREE_TOOLS, INK, MUTED, PAPER, PINK, PRODUCTS, PROJECTS, SKILL_GROUPS, SPOT, TEXT, TOOL_INFO, YELLOW } from '@/lib/data';
 
 /**
  * Tool chips grouped by how often they're used. Hovering, focusing or tapping
@@ -148,8 +148,23 @@ export default function Skills({ onJump }: { onJump: (projectId: string) => void
  */
 function ToolDetail({ tool, onJump, compact = false }: { tool: string; onJump: (projectId: string) => void; compact?: boolean }) {
   const usedIn = PROJECTS.filter((p) => p.tech.includes(tool));
-  // Free tools live on their own page, so they link there instead of scrolling.
-  const toolsUsing = FREE_TOOLS.filter((t) => t.tech.includes(tool));
+  // Products and free tools live on their own pages, so they link there instead of scrolling.
+  const elsewhere = [
+    ...PRODUCTS.filter((x) => x.tech.includes(tool)).map((x) => ({
+      id: x.id,
+      name: x.name,
+      href: `/products#product-${x.id}`,
+      kind: 'product',
+      bg: PINK,
+    })),
+    ...FREE_TOOLS.filter((x) => x.tech.includes(tool)).map((x) => ({
+      id: x.id,
+      name: x.name,
+      href: `/free-tools#tool-${x.id}`,
+      kind: 'free tool',
+      bg: BLUE,
+    })),
+  ];
   const Heading = compact ? 'h4' : 'h3';
 
   return (
@@ -172,7 +187,7 @@ function ToolDetail({ tool, onJump, compact = false }: { tool: string; onJump: (
       </Heading>
       <p style={{ marginTop: compact ? 10 : 12, color: TEXT, fontSize: compact ? 17 : 18, lineHeight: 1.55 }}>{TOOL_INFO[tool]}</p>
       <p style={{ marginTop: compact ? 18 : 22, color: MUTED, fontSize: 14, fontWeight: 700 }}>Used in</p>
-      {usedIn.length + toolsUsing.length > 0 ? (
+      {usedIn.length + elsewhere.length > 0 ? (
         <ul style={{ listStyle: 'none', margin: '10px 0 0', padding: 0, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
           {usedIn.map((p) => (
             <li key={p.id}>
@@ -203,10 +218,10 @@ function ToolDetail({ tool, onJump, compact = false }: { tool: string; onJump: (
               </button>
             </li>
           ))}
-          {toolsUsing.map((t) => (
-            <li key={t.id}>
+          {elsewhere.map((t) => (
+            <li key={t.href}>
               <Link
-                href={`/free-tools#tool-${t.id}`}
+                href={t.href}
                 className="btn ext"
                 style={
                   {
@@ -214,7 +229,7 @@ function ToolDetail({ tool, onJump, compact = false }: { tool: string; onJump: (
                     alignItems: 'center',
                     gap: 8,
                     padding: '9px 14px',
-                    background: BLUE,
+                    background: t.bg,
                     color: INK,
                     border: `3px solid ${INK}`,
                     boxShadow: `3px 3px 0 ${INK}`,
@@ -227,7 +242,7 @@ function ToolDetail({ tool, onJump, compact = false }: { tool: string; onJump: (
                 }
               >
                 <span>{t.name}</span>
-                <span style={{ fontSize: 12.5, fontWeight: 700 }}>(free tool)</span>
+                <span style={{ fontSize: 12.5, fontWeight: 700 }}>({t.kind})</span>
                 <ArrowUpRight />
               </Link>
             </li>

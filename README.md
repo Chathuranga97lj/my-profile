@@ -1,6 +1,6 @@
 # Chathuranga L Jayawardhana — portfolio
 
-A five-page portfolio built with Next.js 16 (App Router) and React 19. The look
+A six-page portfolio built with Next.js 16 (App Router) and React 19. The look
 borrows from weekly manga magazines — ink-bordered panels, halftone dots, speed
 lines and a different tint of newsprint for each section — while every word on
 the page is plain English.
@@ -20,6 +20,7 @@ pnpm lint
 | --- | --- | --- |
 | Home | `/` | Introduction, a card for each page, and the newest free tool |
 | Work | `/work` | Projects and the tools I use |
+| Products | `/products` | Apps I run as a business, starting with PartsPro |
 | Free tools | `/free-tools` | Free websites and apps for charities and community groups |
 | About | `/about` | Experience, certificates and how I work |
 | Contact | `/contact` | Email, WhatsApp, GitHub and LinkedIn |

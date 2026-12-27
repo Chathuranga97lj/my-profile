@@ -1,14 +1,15 @@
 @AGENTS.md
 
-# Personal portfolio — manga-magazine styled, five pages, plain-English copy
+# Personal portfolio — manga-magazine styled, six pages, plain-English copy
 
-Next.js 16 (App Router, Turbopack) + React 19. Five pages, one tab each in
+Next.js 16 (App Router, Turbopack) + React 19. Six pages, one tab each in
 the header (`NAV` in `lib/data.ts`):
 
 | Route | File | Sections |
 | --- | --- | --- |
 | `/` | `app/page.tsx` | `Hero`, `HomeGuide` (a card per page), `ToolSpotlight` (newest free tool) |
 | `/work` | `app/work/page.tsx` | `PageHeader`, then `WorkView` = `Projects` + `Skills` |
+| `/products` | `app/products/page.tsx` | `PageHeader`, then `ProductsView` |
 | `/free-tools` | `app/free-tools/page.tsx` | `PageHeader`, then `FreeTools` |
 | `/about` | `app/about/page.tsx` | `PageHeader`, `Experience`, `Certificates`, `HowIWork` |
 | `/contact` | `app/contact/page.tsx` | `Contact` with `heading="h1"` |
@@ -19,6 +20,11 @@ between pages. Pages are server components with their own `metadata` title
 (the layout's template adds the name). Cross-page links use `next/link`;
 `<html data-scroll-behavior="smooth">` keeps in-page jumps smooth but makes a
 new page open at the top instantly.
+
+**Products** (`PRODUCTS` in `lib/data.ts`) are apps run as a business, each
+with a plan table (no prices: shops agree them directly). Until a product has
+screenshots, `ProductCover` shows its real logo from `public/products/` in its
+own brand colours. Never use AI-generated mock-ups as if they were the app.
 
 **Free tools** (`FREE_TOOLS` in `lib/data.ts`) are websites and apps given away
 to charities and community groups. The first entry is also the Home spotlight.

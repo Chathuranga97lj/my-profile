@@ -36,6 +36,7 @@ export const LINKS = {
 export const NAV = [
   { href: '/', label: 'Home' },
   { href: '/work', label: 'Work' },
+  { href: '/products', label: 'Products' },
   { href: '/free-tools', label: 'Free tools' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
@@ -159,11 +160,11 @@ export const PROJECTS: Project[] = [
     kind: 'mobile',
     type: 'Mobile app',
     years: '2026',
-    desc: 'A mobile app that runs a motorbike parts shop across two branches: parts and stock with photos, bills to print or share, money still owed, and deliveries from suppliers.',
+    desc: 'A mobile app that runs a motorbike parts shop across two branches: parts and stock with photos, bills to print or share, money still owed, and deliveries from suppliers. It is now growing into PartsPro, an app for any parts shop.',
     tech: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL'],
-    link: 'https://github.com/Chathuranga97lj/motor-stock',
-    domain: 'github.com',
-    linkLabel: 'See the code on GitHub',
+    // The code is private now, so the card offers "Ask me about this app".
+    link: '',
+    domain: '',
     coverBg: PAPER,
     tone: TONE_BIG_DOTS,
   },
@@ -387,6 +388,72 @@ export const FREE_TOOLS: FreeTool[] = [
     code: 'https://github.com/Chathuranga97lj/pothgula',
     coverBg: BLUE,
     tone: TONE_GRID,
+  },
+];
+
+/** One row of a product's plan table: what each plan allows. */
+export type ProductPlan = { name: string; branches: string; people: string; note?: string };
+
+export type Product = {
+  id: string;
+  name: string;
+  /** Where it is on the way to customers, shown as a pill. */
+  status: string;
+  madeFor: string;
+  desc: string;
+  /** Where the product came from, in a sentence. */
+  origin: string;
+  features: string[];
+  tech: string[];
+  /** Systems it runs on, e.g. ['Android']. */
+  runsOn: string[];
+  plans: ProductPlan[];
+  /** Short line under the plan table. */
+  plansNote: string;
+  /** The product's own logo mark under public/, shown on its brand-coloured cover. */
+  logo: string;
+  /** The product's brand colours, for its cover only. */
+  brand: { bg: string; text: string; accent: string };
+  /** The name split where the brand changes colour, e.g. ['Parts', 'Pro']. */
+  wordmark: [string, string];
+  /** One line under the name on the cover. */
+  tagline: string;
+};
+
+/**
+ * Apps I build and run as a business. Each gets a large card on /products.
+ * Prices are left out on purpose: shops agree them directly.
+ */
+export const PRODUCTS: Product[] = [
+  {
+    id: 'partspro',
+    name: 'PartsPro',
+    status: 'Coming soon to Google Play',
+    madeFor: 'Vehicle spare parts shops',
+    desc: 'Stock, billing and credit in one Android app for vehicle spare parts shops. One app serves many shops, and each shop keeps its own private data, branches, staff and logo.',
+    origin: 'It grew out of Motor Stock, the app I built to run a motorbike parts shop with two branches.',
+    features: [
+      'Parts with photos and barcodes, and stock for every branch, with transfers between them',
+      'Bills to print or share as a PDF, with your shop’s logo on them',
+      'Credit bills and part payments, and a “To collect” list of money still owed',
+      'Stock from suppliers on credit, with a “To pay” list',
+      'Returns from customers and to suppliers, worked out against the bill',
+      'Staff roles for owners, managers, cashiers and storekeepers, and a log of sensitive changes',
+      'Import your parts from Excel, and export all your shop’s data whenever you want',
+    ],
+    tech: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL'],
+    runsOn: ['Android'],
+    plans: [
+      { name: 'Free trial', branches: '3', people: '10', note: '14 days' },
+      { name: 'Basic', branches: '1', people: '3' },
+      { name: 'Standard', branches: '3', people: '10' },
+      { name: 'Pro', branches: 'No limit', people: 'No limit' },
+    ],
+    plansNote: 'When a plan ends, your shop stays readable: you can still sign in, look up and print everything. Nothing is ever deleted.',
+    logo: '/products/partspro-mark.svg',
+    brand: { bg: '#0B1A45', text: '#FFFFFF', accent: '#FFC400' },
+    wordmark: ['Parts', 'Pro'],
+    tagline: 'Stock, billing and credit for parts shops',
   },
 ];
 

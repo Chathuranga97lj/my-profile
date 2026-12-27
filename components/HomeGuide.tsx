@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { ArrowUpRight } from '@/components/icons';
 import { SectionHeading, sectionStyle } from '@/components/ui';
-import { BLUE, BODY, CERTS, DISPLAY_FONT, FREE_TOOLS, INK, MUTED, PAPER, PINK, PROJECTS, SPOT, YELLOW } from '@/lib/data';
+import { BLUE, BODY, CERTS, DISPLAY_FONT, FREE_TOOLS, INK, MUTED, PAPER, PINK, PRODUCTS, PROJECTS, SPOT, YELLOW } from '@/lib/data';
 
 /** One card per page, each printed on that page's own newsprint tint. */
 const PAGES = [
@@ -12,6 +12,14 @@ const PAGES = [
     body: 'Websites and mobile apps I’ve built, and the tools behind them.',
     fact: `${PROJECTS.length} projects`,
     tint: YELLOW,
+  },
+  {
+    href: '/products',
+    title: 'Products',
+    body: 'Apps I build and run for shops, starting with PartsPro.',
+    fact: PRODUCTS.length === 1 ? '1 product' : `${PRODUCTS.length} products`,
+    tint: PAPER,
+    note: `New: ${PRODUCTS[0].name}`,
   },
   {
     href: '/free-tools',
@@ -27,13 +35,6 @@ const PAGES = [
     body: 'Where I’ve worked and studied, and the certificates I’ve earned.',
     fact: `${CERTS.length} certificates`,
     tint: PINK,
-  },
-  {
-    href: '/contact',
-    title: 'Contact',
-    body: 'Email or WhatsApp me about a project or an idea.',
-    fact: 'Based in Colombo',
-    tint: PAPER,
   },
 ];
 

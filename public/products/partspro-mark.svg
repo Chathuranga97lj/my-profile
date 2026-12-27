@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  
+  <g transform="translate(512 512) scale(1) translate(-512 -512)">
+    <rect x="434" y="104" width="156" height="124" rx="26" fill="#1E4FE0" transform="rotate(22.5 512 512)"/>
+    <rect x="434" y="104" width="156" height="124" rx="26" fill="#FFC400" transform="rotate(67.5 512 512)"/>
+    <rect x="434" y="104" width="156" height="124" rx="26" fill="#1E4FE0" transform="rotate(112.5 512 512)"/>
+    <rect x="434" y="104" width="156" height="124" rx="26" fill="#1E4FE0" transform="rotate(157.5 512 512)"/>
+    <rect x="434" y="104" width="156" height="124" rx="26" fill="#1E4FE0" transform="rotate(202.5 512 512)"/>
+    <rect x="434" y="104" width="156" height="124" rx="26" fill="#1E4FE0" transform="rotate(247.5 512 512)"/>
+    <rect x="434" y="104" width="156" height="124" rx="26" fill="#1E4FE0" transform="rotate(292.5 512 512)"/>
+    <rect x="434" y="104" width="156" height="124" rx="26" fill="#1E4FE0" transform="rotate(337.5 512 512)"/>
+    <circle cx="512" cy="512" r="330" fill="#1E4FE0"/>
+    <circle cx="512" cy="512" r="232" fill="#0B1A45"/>
+    <rect x="402" y="340" width="86" height="350" rx="10" fill="#FFFFFF"/> <path fill="#FFFFFF" fill-rule="evenodd" d=" M402 340 H548 A112 112 0 0 1 548 564 H402 Z M488 418 H544 A34 34 0 0 1 544 486 H488 Z"/>
+  </g>
+</svg>
