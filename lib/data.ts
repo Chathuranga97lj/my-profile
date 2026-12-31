@@ -26,6 +26,7 @@ export const DISPLAY_FONT = "var(--font-display), 'Arial Black', Impact, sans-se
 export const LINKS = {
   github: 'https://github.com/Chathuranga97lj',
   linkedin: 'https://www.linkedin.com/in/chathuranga97',
+  facebook: 'https://www.facebook.com/profile.php?id=100091276195182',
   email: 'chathuit97@gmail.com',
   /** Shown as written; the link uses the international form (Sri Lanka, +94). */
   whatsapp: '076 871 1780',

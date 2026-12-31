@@ -2,7 +2,7 @@
 
 import { useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { ArrowUpRight } from '@/components/icons';
-import { GitHubLogo, GmailLogo, LinkedInLogo, WhatsAppLogo } from '@/components/logos';
+import { FacebookLogo, GitHubLogo, GmailLogo, LinkedInLogo, WhatsAppLogo } from '@/components/logos';
 import { extLinkStyle } from '@/components/ui';
 import { DISPLAY_FONT, INK, LINKS, MUTED, PAPER, SPOT, WHATSAPP_GREEN } from '@/lib/data';
 
@@ -266,6 +266,12 @@ export default function Contact({ heading: Heading = 'h2' }: { heading?: 'h1' | 
                 <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="ext" style={{ ...extLinkStyle, fontSize: 17 }}>
                   <LinkedInLogo size={20} />
                   <span>LinkedIn</span>
+                  <ArrowUpRight />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+                <a href={LINKS.facebook} target="_blank" rel="noopener noreferrer" className="ext" style={{ ...extLinkStyle, fontSize: 17 }}>
+                  <FacebookLogo size={20} />
+                  <span>Facebook</span>
                   <ArrowUpRight />
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
