@@ -2,7 +2,7 @@
 
 import { useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import { ArrowUpRight } from '@/components/icons';
-import { FacebookLogo, GitHubLogo, GmailLogo, LinkedInLogo, WhatsAppLogo } from '@/components/logos';
+import { FacebookLogo, GitHubLogo, GmailColorLogo, LinkedInLogo, WhatsAppLogo } from '@/components/logos';
 import { extLinkStyle } from '@/components/ui';
 import { DISPLAY_FONT, INK, LINKS, MUTED, PAPER, SPOT, WHATSAPP_GREEN } from '@/lib/data';
 
@@ -192,7 +192,7 @@ export default function Contact({ heading: Heading = 'h2' }: { heading?: 'h1' | 
                   className="btn"
                   style={{ ...button, gap: 10, background: SPOT, color: PAPER, '--hover-shadow': `8px 8px 0 ${INK}` } as CSSProperties}
                 >
-                  <GmailLogo size={20} />
+                  <GmailColorLogo size={20} />
                   <span>Send an email</span>
                 </a>
                 <button
@@ -264,13 +264,13 @@ export default function Contact({ heading: Heading = 'h2' }: { heading?: 'h1' | 
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
                 <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="ext" style={{ ...extLinkStyle, fontSize: 17 }}>
-                  <LinkedInLogo size={20} />
+                  <LinkedInLogo size={20} color="#0A66C2" />
                   <span>LinkedIn</span>
                   <ArrowUpRight />
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
                 <a href={LINKS.facebook} target="_blank" rel="noopener noreferrer" className="ext" style={{ ...extLinkStyle, fontSize: 17 }}>
-                  <FacebookLogo size={20} />
+                  <FacebookLogo size={20} color="#1877F2" />
                   <span>Facebook</span>
                   <ArrowUpRight />
                   <span className="sr-only">(opens in a new tab)</span>

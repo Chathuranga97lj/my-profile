@@ -104,10 +104,10 @@ export function ToolLogo({ name, size = 18, color = 'currentColor' }: { name: st
 }
 
 /** A single-path brand mark on the 24×24 grid, in the surrounding text colour. */
-function BrandMark({ d, size }: { d: string; size: number }) {
+function BrandMark({ d, size, color = 'currentColor' }: { d: string; size: number; color?: string }) {
   return (
     <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" style={{ flex: 'none', display: 'block' }}>
-      <path d={d} fill="currentColor" />
+      <path d={d} fill={color} />
     </svg>
   );
 }
@@ -122,6 +122,35 @@ export function GmailLogo({ size = 24 }: { size?: number }) {
   );
 }
 
+/**
+ * Gmail's full-colour M, on a small white tile so its four colours read on
+ * any background (the Contact page puts it on a blue button).
+ */
+export function GmailColorLogo({ size = 24 }: { size?: number }) {
+  return (
+    <span
+      aria-hidden="true"
+      style={{
+        display: 'grid',
+        placeItems: 'center',
+        width: size + 8,
+        height: size + 8,
+        flex: 'none',
+        background: '#FFFFFF',
+        borderRadius: 7,
+      }}
+    >
+      <svg focusable="false" width={size} height={(size * 66) / 88} viewBox="52 42 88 66" style={{ display: 'block' }}>
+        <path fill="#4285F4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6" />
+        <path fill="#34A853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15" />
+        <path fill="#FBBC04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2" />
+        <path fill="#EA4335" d="M72 74V48l24 18 24-18v26L96 92" />
+        <path fill="#C5221F" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2" />
+      </svg>
+    </span>
+  );
+}
+
 /** GitHub's mark (Simple Icons, CC0). */
 export function GitHubLogo({ size = 24 }: { size?: number }) {
   return (
@@ -133,20 +162,22 @@ export function GitHubLogo({ size = 24 }: { size?: number }) {
 }
 
 /** LinkedIn's mark (from Simple Icons before LinkedIn asked for its removal). */
-export function LinkedInLogo({ size = 24 }: { size?: number }) {
+export function LinkedInLogo({ size = 24, color }: { size?: number; color?: string }) {
   return (
     <BrandMark
       size={size}
+      color={color}
       d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.948 1.637-1.95 3.37-1.95 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
     />
   );
 }
 
 /** Facebook's mark (Simple Icons, CC0). */
-export function FacebookLogo({ size = 24 }: { size?: number }) {
+export function FacebookLogo({ size = 24, color }: { size?: number; color?: string }) {
   return (
     <BrandMark
       size={size}
+      color={color}
       d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"
     />
   );
